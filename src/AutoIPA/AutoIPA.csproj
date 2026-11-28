@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AutoIPA</AssemblyName>
+    <Version>1.2.0</Version>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Resource Include="App.ico" />
+    <Content Condition="'$(AutoIpaPayload)' == ''" Include="../../tools/zsign.exe" Link="tools/zsign.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Condition="'$(AutoIpaPayload)' == ''" Include="../../tools/*-LICENSE.txt" Link="tools/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Condition="'$(AutoIpaPayload)' != ''" Include="$(AutoIpaPayload)" LogicalName="AutoIPA.iPASide.zip" />
+    <EmbeddedResource Condition="'$(AutoIpaPayload)' != ''" Include="../../tools/zsign.exe" LogicalName="AutoIPA.zsign.exe" />
+    <InternalsVisibleTo Include="AutoIPA.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,46 @@
+<Window x:Class="AutoIPA.FreeWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AutoIPA · 免费签名" Width="718" Height="610" MinWidth="505" MinHeight="465" Background="{StaticResource Background}"
+        FontFamily="Segoe UI, Microsoft YaHei UI" WindowStartupLocation="CenterScreen" Icon="App.ico">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="32,25,32,22" MaxWidth="700">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+        <Border Background="{StaticResource Accent}" Width="32" Height="32" CornerRadius="8" Margin="0,0,9,0">
+          <Path Data="M 2,2 L 14,2 L 14,14 L 2,14 Z M 5,8 L 7,10 L 11,6" Stroke="White" StrokeThickness="1.4" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock Text="AutoIPA" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+      </StackPanel>
+      <TextBlock Text="免费签名" FontSize="36" FontWeight="Bold" Margin="0,0,0,4"/>
+      <TextBlock Text="接上 iPhone，选择 IPA。第一次签名时登录普通 Apple 账号。" Margin="1,0,0,20" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+      <Border x:Name="DropCard" Style="{StaticResource Card}" AllowDrop="True" DragOver="DropCard_DragOver" DragLeave="DropCard_DragLeave" Drop="DropCard_Drop" Margin="0,0,0,12">
+        <DockPanel>
+          <Button x:Name="Pick" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Click="Pick_Click" Content="选择 IPA…"/>
+          <StackPanel>
+            <TextBlock x:Name="Selection" Text="拖放 IPA 到这里" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+            <TextBlock Text="USB 连接后，在 iPhone 上解锁并点“信任”。" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Padding="16,11" CornerRadius="12" Background="#E8EFFB" BorderBrush="#D1DEF5" BorderThickness="1" Margin="0,3,0,13">
+        <StackPanel>
+          <TextBlock x:Name="ResultLabel" Text="还没有签名记录" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="Feedback" Text="免费签名有效期为 7 天，可续签。" Margin="0,4,0,0" Foreground="{StaticResource Muted}" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap"/>
+          <ProgressBar x:Name="Progress" Height="4" Margin="0,8,0,0" IsIndeterminate="True" Visibility="Collapsed" AutomationProperties.Name="签名处理中"/>
+          <Button x:Name="UsbHelp" HorizontalAlignment="Left" Click="UsbHelp_Click" Margin="0,9,0,0" Content="获取 Apple Devices…" Visibility="Collapsed"/>
+        </StackPanel>
+      </Border>
+      <WrapPanel>
+        <Button x:Name="Install" Style="{StaticResource Primary}" Margin="0,0,8,6" Padding="18,8" MinWidth="150" IsDefault="True" Click="Install_Click" Content="签名并安装"/>
+        <Button x:Name="Renew" Margin="0,0,8,6" MinWidth="105" Click="Renew_Click" Content="立即续签" Visibility="Collapsed"/>
+      </WrapPanel>
+      <CheckBox x:Name="AutoRenew" Content="自动续签" Click="AutoRenew_Click" VerticalContentAlignment="Center" MinHeight="44" Margin="0,0,0,3"
+                ToolTip="首次安装后可开启。Windows 用户登录时和每日检查，续签时需连接同一台 iPhone。" ToolTipService.ShowOnDisabled="True"/>
+      <Expander Header="更多选项" x:Name="Options" Foreground="{StaticResource Muted}">
+        <WrapPanel Margin="0,8,0,0">
+          <Button x:Name="Account" Click="Account_Click" Margin="0,0,8,6" Content="登录 Apple 账号…"/>
+          <Button x:Name="Outputs" Click="Outputs_Click" Margin="0,0,8,6" Content="打开签名成品"/>
+          <Button x:Name="Paid" Click="Paid_Click" Margin="0,0,8,6" Content="P12 模式…"/>
+        </WrapPanel>
+      </Expander>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

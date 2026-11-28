@@ -1,0 +1,55 @@
+<Window x:Class="AutoIPA.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AutoIPA · IPA 签名助手" Width="816" Height="686" MinWidth="598" MinHeight="520" WindowStartupLocation="CenterScreen" Icon="App.ico">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="34,23,34,20" MaxWidth="800" x:Name="Surface">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+        <Border Background="{StaticResource Accent}" Width="31" Height="31" CornerRadius="8" Margin="0,0,9,0">
+          <Path Data="M 2,2 L 14,2 L 14,14 L 2,14 Z M 5,8 L 7,10 L 11,6" Stroke="White" StrokeThickness="1.4" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock Text="AutoIPA" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+      </StackPanel>
+      <TextBlock Text="IPA 签名助手" FontSize="36" FontWeight="Bold" Margin="0,0,0,5"/>
+      <TextBlock Text="选择 IPA，签名后生成可供 iPhone 安装的新文件。" Foreground="{StaticResource Muted}" Margin="1,0,0,20" TextWrapping="Wrap"/>
+      <Border x:Name="DropCard" Style="{StaticResource Card}" Margin="0,0,0,10" AllowDrop="True" DragOver="OnDragOver" DragLeave="OnDragLeave" Drop="OnDrop">
+        <DockPanel LastChildFill="True">
+          <Button x:Name="Pick" Content="选择 IPA…" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Click="Pick_Click"/>
+          <StackPanel>
+            <TextBlock Text="01　应用文件" Foreground="{StaticResource Muted}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBlock x:Name="JobName" Text="拖放 IPA 到这里" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+            <TextBlock x:Name="JobDetails" Margin="0,3,0,0" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+        <DockPanel LastChildFill="True">
+          <Button x:Name="Credential" Content="导入凭据…" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Click="Credential_Click"/>
+          <StackPanel>
+            <TextBlock Text="02　签名凭据" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBlock x:Name="CredentialDetails" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource Card}" Margin="0,0,0,15">
+        <DockPanel LastChildFill="True">
+          <Button x:Name="Auto" Content="设置续签…" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Click="Auto_Click"/>
+          <StackPanel>
+            <TextBlock Text="03　自动续签（可选）" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBlock x:Name="AutoDetails" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Background="#E8EFFB" BorderBrush="#D1DEF5" BorderThickness="1" CornerRadius="12" Padding="16,11" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock x:Name="ResultLabel" TextWrapping="Wrap" FontWeight="SemiBold"/>
+          <TextBlock x:Name="State" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+          <ProgressBar x:Name="Progress" Margin="0,7,0,0" Height="4" IsIndeterminate="True" Visibility="Collapsed" AutomationProperties.Name="签名处理中"/>
+        </StackPanel>
+      </Border>
+      <WrapPanel Orientation="Horizontal">
+        <Button x:Name="Run" Content="一键签名 / 续签" Click="Run_Click" Style="{StaticResource Primary}" MinWidth="164" Margin="0,0,8,5"/>
+        <Button x:Name="ShowOutput" Content="查看已签名 IPA" Click="Output_Click" Margin="0,0,8,5"/>
+      </WrapPanel>
+      <TextBlock Text="签名不会改动原始 IPA，也不会自动安装到 iPhone。" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

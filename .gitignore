@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+artifacts/
+*.user
+*.p12
+*.pfx
+*.p8
+*.ipa
+*.mobileprovision
